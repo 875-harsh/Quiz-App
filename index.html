@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiz Master</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-bg">
+    <div class="card" id="card">
+
+      <div class="screen" id="start-screen">
+        <div class="start-icon">&#9889;</div>
+        <h1 class="app-title">Quiz Master</h1>
+        <p class="app-subtitle">Challenge yourself with our curated set of questions and see how well you score.</p>
+        <div class="start-meta">
+          <span class="meta-chip">&#128196; 10 Questions</span>
+          <span class="meta-chip">&#9201; 15 sec / question</span>
+        </div>
+        <button class="btn-primary" id="start-btn">Start Quiz</button>
+      </div>
+
+      <div class="screen hidden" id="quiz-screen">
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <div class="quiz-header">
+          <span class="question-counter" id="question-counter">Question 1 of 10</span>
+          <div class="timer-wrap">
+            <svg class="timer-ring" viewBox="0 0 36 36">
+              <circle class="timer-ring-bg" cx="18" cy="18" r="15" />
+              <circle class="timer-ring-bar" id="timer-ring-bar" cx="18" cy="18" r="15" />
+            </svg>
+            <span class="timer-label" id="timer-label">15</span>
+          </div>
+        </div>
+        <p class="question-text" id="question-text">Loading question...</p>
+        <div class="options-grid" id="options-grid"></div>
+        <button class="btn-primary btn-next hidden" id="next-btn">Next &rarr;</button>
+      </div>
+
+      <div class="screen hidden" id="result-screen">
+        <div class="result-ring-wrap">
+          <svg class="result-ring" viewBox="0 0 120 120">
+            <circle class="result-ring-bg" cx="60" cy="60" r="50" />
+            <circle class="result-ring-bar" id="result-ring-bar" cx="60" cy="60" r="50" />
+          </svg>
+          <div class="result-score-label">
+            <span id="result-score-num">0</span>
+            <span class="result-score-total" id="result-score-total">/10</span>
+          </div>
+        </div>
+        <p class="result-message" id="result-message">Well done!</p>
+        <div class="result-stats">
+          <div class="stat-chip correct-chip">
+            <span class="stat-icon">&#10003;</span>
+            <span id="stat-correct">0</span>
+            <span class="stat-label">Correct</span>
+          </div>
+          <div class="stat-chip wrong-chip">
+            <span class="stat-icon">&#10007;</span>
+            <span id="stat-wrong">0</span>
+            <span class="stat-label">Wrong</span>
+          </div>
+        </div>
+        <button class="btn-primary" id="retry-btn">Play Again</button>
+      </div>
+
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
